@@ -1,0 +1,167 @@
+defaults:
+  training:
+    epochs: 50
+    imgsz: 512
+    batch: 4
+    device: cuda:1
+    workers: 4
+    patience: 25
+    optimizer: SGD
+    lr0: 0.01
+    momentum: 0.937
+    weight_decay: 0.0005
+    warmup_epochs: 3
+
+  augmentation:
+    mosaic: 0.0
+    degrees: 0.0
+    translate: 0.1
+    scale: 0.5
+    fliplr: 0.5
+    flipud: 0.0
+    mixup: 0.0
+    copy_paste: 0.0
+
+yolov8n_ver1:
+  model:
+    name: yolov8n
+
+  paths:
+    data_yaml: data/processed/detection_ver1/data.yaml
+    weights: yolov8n.pt
+    experiments_root: experiments/detection_models
+
+  experiment_name: yolo_ver1_8n_test
+  dataset_label: ver1
+
+  training:
+    epochs: 50
+    imgsz: 512
+    batch: 4
+    device: cuda:1
+    workers: 4
+    patience: 25
+    optimizer: SGD
+    lr0: 0.01
+    momentum: 0.937
+    weight_decay: 0.0005
+    warmup_epochs: 3
+
+  augmentation:
+    mosaic: 0.0
+    degrees: 0.0
+    translate: 0.1
+    scale: 0.5
+    fliplr: 0.5
+    flipud: 0.0
+    mixup: 0.0
+    copy_paste: 0.0
+
+yolov8n_ver2:
+  model:
+    name: yolov8n
+
+  paths:
+    data_yaml: data/processed/detection_ver2/data.yaml
+    weights: yolov8n.pt
+    experiments_root: experiments/detection_models
+
+  experiment_name: yolo_ver2_8n
+  dataset_label: ver2
+
+  training:
+    epochs: 50
+    imgsz: 512
+    batch: 4
+    device: cuda:1
+    workers: 4
+    patience: 25
+    optimizer: SGD
+    lr0: 0.01
+    momentum: 0.937
+    weight_decay: 0.0005
+    warmup_epochs: 3
+
+  augmentation:
+    mosaic: 0.0
+    degrees: 0.0
+    translate: 0.1
+    scale: 0.5
+    fliplr: 0.5
+    flipud: 0.0
+    mixup: 0.0
+    copy_paste: 0.0
+
+
+yolo11n_ver1:
+  model:
+    name: yolo11n
+
+  paths:
+    data_yaml: data/processed/detection_ver1/data.yaml
+    weights: yolo11n.pt
+    experiments_root: experiments/detection_models
+
+  experiment_name: yolo_ver1_11n
+  dataset_label: ver1
+
+  training:
+    epochs: 50
+    imgsz: 512
+    batch: 4
+    device: cuda:1
+    workers: 4
+    patience: 25
+    optimizer: SGD
+    lr0: 0.01
+    momentum: 0.937
+    weight_decay: 0.0005
+    warmup_epochs: 3
+
+  augmentation:
+    mosaic: 0.0
+    degrees: 0.0
+    translate: 0.1
+    scale: 0.5
+    fliplr: 0.5
+    flipud: 0.0
+    mixup: 0.0
+    copy_paste: 0.0
+
+
+yolo11n_ver2:
+  model:
+    name: yolo11n
+
+  paths:
+    data_yaml: data/processed/detection_ver2/data.yaml
+    weights: yolo11n.pt
+    experiments_root: experiments/detection_models
+
+  experiment_name: yolo_ver2_test_11n
+  dataset_label: ver2
+
+  training:
+    epochs: 50
+    imgsz: 512
+    batch: 4
+    device: cuda:1
+    workers: 4
+    patience: 25
+    optimizer: SGD
+    lr0: 0.01
+    momentum: 0.937
+    weight_decay: 0.0005
+    warmup_epochs: 3
+
+  augmentation:
+    mosaic: 0.0
+    degrees: 0.0
+    translate: 0.1
+    scale: 0.5
+    fliplr: 0.5
+    flipud: 0.0
+    mixup: 0.0
+    copy_paste: 0.0
+
+

@@ -1,0 +1,12 @@
+name: swin_unet
+
+architecture:
+  encoder_name: "tu-swin_tiny_patch4_window7_224"
+  encoder_weights: "imagenet"
+  in_channels: 3
+  classes: 1
+
+metadata:
+  output_format: single
+  expected_input_size: 224
+  description: "U-Net with Swin Transformer backbone from SMP"

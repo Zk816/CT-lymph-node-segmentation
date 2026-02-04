@@ -1,0 +1,15 @@
+name: transunet
+
+architecture:
+  img_size: 224
+  in_channels: 3
+  num_classes: 1
+  vit_name: "vit_base_patch16_224"
+  pretrained_resnet: true
+  pretrained_vit: true
+  decoder_channels: [256, 128, 64, 16]
+
+metadata:
+  output_format: single
+  expected_input_size: 224
+  description: "Hybrid CNN-Transformer with ResNet50 + ViT"

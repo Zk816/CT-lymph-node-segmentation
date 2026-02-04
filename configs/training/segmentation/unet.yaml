@@ -1,0 +1,87 @@
+ver1:
+  paths:
+    train_annotations: "data/processed/ver1/train_annotations.json"
+    val_annotations: "data/processed/ver1/val_annotations.json"
+    test_annotations: "data/processed/ver1/test_annotations.json"
+    experiments_root: "experiments"
+
+  experiment_name: "unet_ver1_test"
+
+  model:
+    encoder_name: "resnet50"
+    encoder_weights: "imagenet"
+    in_channels: 3
+    classes: 1
+
+  training:
+    epochs: 100
+    batch_size: 8
+    lr: 0.0001
+    weight_decay: 0.0001
+    threshold: 0.5
+    num_workers: 4
+    patience: 15
+    seed: 42
+
+  augmentation:
+    image_size: 256
+    rotation_limit: 10
+    rotation_prob: 0.5
+    shift_limit: 0.05
+    scale_limit: 0.05
+    shift_scale_prob: 0.5
+    # Intensity transforms
+    brightness_limit: 0.1
+    contrast_limit: 0.1
+    intensity_prob: 0.3
+    # Elastic deformation
+    elastic_alpha: 8
+    elastic_sigma: 4
+    elastic_prob: 0.3
+
+  evaluation:
+    threshold: 0.5
+
+ver2:
+  paths:
+    train_annotations: "data/processed/ver2/train_annotations.json"
+    val_annotations: "data/processed/ver2/val_annotations.json"
+    test_annotations: "data/processed/ver2/test_annotations.json"
+    experiments_root: "experiments"
+
+  experiment_name: "unet_ver2"
+
+  model:
+    encoder_name: "resnet50"
+    encoder_weights: "imagenet"
+    in_channels: 3
+    classes: 1
+
+  training:
+    epochs: 100
+    batch_size: 8
+    lr: 0.0001
+    weight_decay: 0.0001
+    threshold: 0.5
+    num_workers: 4
+    patience: 15
+    seed: 42
+
+  augmentation:
+    image_size: 256
+    rotation_limit: 10
+    rotation_prob: 0.5
+    shift_limit: 0.05
+    scale_limit: 0.05
+    shift_scale_prob: 0.5
+    # Intensity transforms
+    brightness_limit: 0.1
+    contrast_limit: 0.1
+    intensity_prob: 0.3
+    # Elastic deformation
+    elastic_alpha: 8
+    elastic_sigma: 4
+    elastic_prob: 0.3
+
+  evaluation:
+    threshold: 0.5

@@ -1,0 +1,12 @@
+name: unetplusplus
+
+architecture:
+  encoder_name: "resnet34"
+  encoder_weights: "imagenet"
+  in_channels: 3
+  classes: 1
+
+metadata:
+  output_format: single
+  expected_input_size: 256
+  description: "UNet++ (Nested U-Net) with ResNet34 backbone"

@@ -1,0 +1,112 @@
+detr_mediastinal:
+  experiment_name: exp_detr_mediastinal_fixed
+
+  paths:
+    train_annotations: /media/relive/37c3bf4d-5cdc-450a-a045-97d5f9bc7896/detection_ct_zhaidar/data/processed/ver5_ctln_detection_coco/train_coco.json
+    val_annotations: /media/relive/37c3bf4d-5cdc-450a-a045-97d5f9bc7896/detection_ct_zhaidar/data/processed/ver5_ctln_detection_coco/val_coco.json
+    test_annotations: /media/relive/37c3bf4d-5cdc-450a-a045-97d5f9bc7896/detection_ct_zhaidar/data/processed/ver5_ctln_detection_coco/test_coco.json
+    experiments_root: /media/relive/37c3bf4d-5cdc-450a-a045-97d5f9bc7896/detection_ct_zhaidar/experiments
+
+  model:
+    pretrained_model: facebook/detr-resnet-50
+    num_labels: 1
+    id2label:
+      0: lymph_node
+    label2id:
+      lymph_node: 0
+
+  training:
+    epochs: 50
+    batch_size: 4
+    accumulation_steps: 2
+    lr: 0.0001
+    lr_backbone: 0.00001
+    weight_decay: 0.0001
+    num_workers: 4
+    patience: 15
+    warmup_steps: 500
+    eval_frequency: 1
+    confidence_threshold: 0.01
+    iou_threshold: 0.5
+
+  augmentation:
+    train:
+      horizontal_flip: 0.5
+      brightness_limit: 0.1
+      contrast_limit: 0.1
+
+
+detr_ver1:
+  experiment_name: exp_detr_ver1
+
+  paths:
+    train_annotations: /media/relive/37c3bf4d-5cdc-450a-a045-97d5f9bc7896/detection_ct_zhaidar/data/processed/detection_ver1/train_coco.json
+    val_annotations: /media/relive/37c3bf4d-5cdc-450a-a045-97d5f9bc7896/detection_ct_zhaidar/data/processed/detection_ver1/val_coco.json
+    test_annotations: /media/relive/37c3bf4d-5cdc-450a-a045-97d5f9bc7896/detection_ct_zhaidar/data/processed/detection_ver1/test_coco.json
+    experiments_root: /media/relive/37c3bf4d-5cdc-450a-a045-97d5f9bc7896/detection_ct_zhaidar/experiments
+
+  model:
+    pretrained_model: facebook/detr-resnet-50
+    num_labels: 1
+    id2label:
+      0: lymph_node
+    label2id:
+      lymph_node: 0
+
+  training:
+    epochs: 50
+    batch_size: 4
+    accumulation_steps: 2
+    lr: 0.0001
+    lr_backbone: 0.00001
+    weight_decay: 0.0001
+    num_workers: 4
+    patience: 15
+    warmup_steps: 500
+    eval_frequency: 1
+    confidence_threshold: 0.01
+    iou_threshold: 0.5
+
+  augmentation:
+    train:
+      horizontal_flip: 0.5
+      brightness_limit: 0.1
+      contrast_limit: 0.1
+
+
+detr_ver2:
+  experiment_name: exp_detr_ver2
+
+  paths:
+    train_annotations: /media/relive/37c3bf4d-5cdc-450a-a045-97d5f9bc7896/detection_ct_zhaidar/data/processed/detection_ver2/train_coco.json
+    val_annotations: /media/relive/37c3bf4d-5cdc-450a-a045-97d5f9bc7896/detection_ct_zhaidar/data/processed/detection_ver2/val_coco.json
+    test_annotations: /media/relive/37c3bf4d-5cdc-450a-a045-97d5f9bc7896/detection_ct_zhaidar/data/processed/detection_ver2/test_coco.json
+    experiments_root: /media/relive/37c3bf4d-5cdc-450a-a045-97d5f9bc7896/detection_ct_zhaidar/experiments
+
+  model:
+    pretrained_model: facebook/detr-resnet-50
+    num_labels: 1
+    id2label:
+      0: lymph_node
+    label2id:
+      lymph_node: 0
+
+  training:
+    epochs: 50
+    batch_size: 4
+    accumulation_steps: 2
+    lr: 0.0001
+    lr_backbone: 0.00001
+    weight_decay: 0.0001
+    num_workers: 4
+    patience: 15
+    warmup_steps: 500
+    eval_frequency: 1
+    confidence_threshold: 0.01
+    iou_threshold: 0.5
+
+  augmentation:
+    train:
+      horizontal_flip: 0.5
+      brightness_limit: 0.1
+      contrast_limit: 0.1

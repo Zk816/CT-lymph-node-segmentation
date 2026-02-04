@@ -1,0 +1,12 @@
+name: unet
+
+architecture:
+  encoder_name: "resnet50"
+  encoder_weights: "imagenet"
+  in_channels: 3
+  classes: 1
+
+metadata:
+  output_format: single
+  expected_input_size: 256
+  description: "Standard U-Net with ResNet50 backbone from SMP"

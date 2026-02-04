@@ -1,0 +1,164 @@
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# =========================
+# Virtual Environments
+# =========================
+.venv/
+venv/
+env/
+ENV/
+
+# =========================
+# Data & Large Files
+# =========================
+data/
+datasets/
+
+# Model weights (large files)
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.h5
+weights/pretrained/*.pt
+weights/pretrained/*.pth
+
+# =========================
+# Experiment Outputs
+# =========================
+experiments/
+runs/
+results/
+logs/
+
+# =========================
+# Medical Imaging Files
+# =========================
+*.nii
+*.nii.gz
+*.dcm
+*.mha
+*.mhd
+
+# =========================
+# Image Files (generated)
+# =========================
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.tiff
+
+# 3D Mesh Files
+*.obj
+*.stl
+*.ply
+
+# =========================
+# Configuration & Secrets
+# =========================
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# =========================
+# IDE & Editor
+# =========================
+.vscode/
+.idea/
+.claude/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+.settings/
+
+# =========================
+# Jupyter
+# =========================
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# =========================
+# Testing & Coverage
+# =========================
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+
+# =========================
+# Type Checking
+# =========================
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# =========================
+# OS Generated
+# =========================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# =========================
+# Archive
+# =========================
+archive/
+
+# =========================
+# Temporary Files
+# =========================
+*.tmp
+*.temp
+*.bak
+*.backup
+*.log
+
+# =========================
+# Project-specific overrides
+# =========================
+# Track outputs/ (override file-type rules above) but ignore archive
+!outputs/**
+outputs/archive/
+outputs/*.nii.gz
+outputs/*.nii
+
+# Track only best_model.pth in weights/trained/
+weights/trained/*
+!weights/trained/best_model.pth
+notebooks/

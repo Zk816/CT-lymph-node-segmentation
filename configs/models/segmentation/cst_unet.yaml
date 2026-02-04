@@ -1,0 +1,13 @@
+name: cst_unet
+
+architecture:
+  num_slices: 3
+  base_channels: 32
+  hidden_dim: 96
+  transformer_layers: 2
+  num_heads: 4
+
+metadata:
+  output_format: tuple  
+  expected_input_size: 256
+  description: "CST-UNet with transformer-based slice encoder"

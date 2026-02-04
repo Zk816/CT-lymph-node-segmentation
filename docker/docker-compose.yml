@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ${MODEL_WEIGHTS_PATH}:/app/models/best_model.pth:ro
+      - ${DATA_PATH}:/data:ro
+      - ./outputs:/app/outputs
+    environment:
+      - API_KEY=${API_KEY}
+      - MODEL_CHECKPOINT_PATH=/app/models/best_model.pth
+      - USE_CUDA=true
+    networks:
+      - api_network
+
+networks:
+  api_network:
+    driver: bridge

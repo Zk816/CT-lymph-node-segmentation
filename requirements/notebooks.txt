@@ -1,0 +1,17 @@
+# Notebook Dependencies
+# Install with: pip install -r requirements/notebooks.txt
+
+-r base.txt
+
+# Jupyter
+jupyter>=1.0.0
+jupyterlab>=4.0.0
+ipykernel>=6.25.0
+ipywidgets>=8.1.0
+
+# Visualization
+seaborn>=0.12.0
+plotly>=5.17.0
+
+# Profiling
+memory-profiler>=0.61.0
