@@ -1,0 +1,23 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    ports:
+      - "${API_PORT:-8000}:8000"
+    volumes:
+      - ${MODEL_WEIGHTS_PATH:?MODEL_WEIGHTS_PATH not set - copy .env.example to .env and set absolute paths}:/app/models/best_model.pth:ro
+      - ${DATA_PATH:-./data}:/data:ro
+      - ./outputs:/app/outputs
+    environment:
+      - API_KEY=${API_KEY:?API_KEY not set - copy .env.example to .env and set your API key}
+      - MODEL_CHECKPOINT_PATH=/app/models/best_model.pth
+      - USE_CUDA=${USE_CUDA:-true}
+      - CUDA_DEVICE=${CUDA_DEVICE:-0}
+    networks:
+      - api_network
+    restart: unless-stopped
+
+networks:
+  api_network:
+    driver: bridge

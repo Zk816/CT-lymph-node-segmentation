@@ -133,25 +133,41 @@ Size-stratified results are reported for three lymph node size bins:
 
 ## Inference API
 
-A FastAPI REST server for running segmentation on new CT scans.
+FastAPI server for running CST-UNet segmentation on new CT scans.
+
+### Docker (recommended)
 
 ```bash
-# Configure environment
 cp .env.example .env
-# Edit .env with your settings
+# Edit .env — set absolute paths to model weights and data directory
+# Windows users: use forward slashes (C:/Users/...)
 
-# Start the API server
-bash scripts/run_api.sh
+docker compose up -d
 
-# Or with Docker
-cd docker && docker-compose up -d
+# Verify
+curl http://localhost:8000/api/v1/health
 ```
 
-**Endpoints:**
-- `GET /api/v1/health` -- Health check
-- `POST /api/v1/predict` -- Run segmentation (requires API key)
+### Without Docker
 
-API documentation is available at `http://localhost:8000/docs` when the server is running.
+```bash
+pip install -r requirements/api.txt
+
+cp .env.example .env
+# Edit .env with your paths
+
+bash scripts/run_api.sh
+```
+
+### Endpoints
+
+| Method | Path | Auth | Description |
+|--------|------|------|-------------|
+| `GET` | `/api/v1/health` | No | Health check |
+| `POST` | `/api/v1/predict` | `X-API-Key` | Run segmentation on a CT scan |
+| `GET` | `/api/v1/model/info` | `X-API-Key` | Model architecture info |
+
+Interactive docs: `http://localhost:8000/docs`
 
 ## Project Structure
 
@@ -189,10 +205,12 @@ API documentation is available at `http://localhost:8000/docs` when the server i
 │   ├── train.sh                     # Unified training entry point
 │   └── evaluate.sh                  # Unified evaluation entry point
 │
-├── docker/                          # Dockerfile and docker-compose
+├── docker-compose.yml               # Docker Compose config (reads .env)
+├── docker/                          # Dockerfile
 ├── requirements/                    # Dependency files (base, api, dev)
+├── weights/                         # Model weights (pretrained + trained)
 ├── data/                            # Raw and processed data (gitignored)
-├── experiments/                     # Trained model weights (gitignored)
+├── experiments/                     # Training experiment outputs (gitignored)
 └── outputs/                         # Evaluation results (gitignored)
 ```
 
