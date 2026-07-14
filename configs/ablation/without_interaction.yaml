@@ -1,0 +1,4 @@
+experiment_name: abl_no_stats
+extends: configs/training/cst.yaml
+model:
+  ablation_variant: no_interaction

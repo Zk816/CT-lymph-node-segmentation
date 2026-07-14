@@ -1,0 +1,5 @@
+experiment_name: abl_norm_dataset
+extends: configs/training/cst.yaml
+preprocessing:
+  per_case_norm: false
+  norm_strategy: dataset

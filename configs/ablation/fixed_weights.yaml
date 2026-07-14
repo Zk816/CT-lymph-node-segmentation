@@ -1,0 +1,4 @@
+experiment_name: abl_no_transformer
+extends: configs/training/cst.yaml
+model:
+  ablation_variant: fixed_weights

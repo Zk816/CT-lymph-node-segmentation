@@ -1,0 +1,4 @@
+experiment_name: abl_mlp_fusion
+extends: configs/training/cst.yaml
+model:
+  ablation_variant: mlp_fusion

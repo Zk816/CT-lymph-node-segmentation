@@ -1,0 +1,6 @@
+experiment_name: abl_window5
+extends: configs/training/cst.yaml
+model:
+  num_slices: 6
+preprocessing:
+  context_slices: 2

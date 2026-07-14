@@ -1,0 +1,51 @@
+dataset: ver1
+region: full_body
+patients_t1: 296
+
+raw_dirs:
+  ct_lymph_nodes: "data/raw/nifti/CT Lymph Nodes"
+  case_star: "data/raw/nifti/Mediastinal-Lymph-Node-SEG"
+
+processed_dir: "data/processed/ver1_new"
+
+totalsegmentator:
+  task: total
+  fast: true
+
+voi:
+  z_extent: full_body
+  spacing: [1.5, 0.5, 0.5]
+  ct_interp: bspline
+  mask_interp: nearest
+
+corridor_crop:
+  anchor: aorta
+  anterior_shift_mm: 0
+  safety_zone_mm: 35
+  structures_to_avoid: [aorta, ivc]
+  size_px: [384, 384]
+  size_mm: [192, 192]
+
+anatomy_prior:   # global setting — identical for Ver1 and Ver2
+  structures: [aorta, heart, trachea, esophagus, superior_vena_cava,
+               inferior_vena_cava, pulmonary_artery,
+               lung_upper_lobe_left, lung_lower_lobe_left,
+               lung_upper_lobe_right, lung_middle_lobe_right, lung_lower_lobe_right]
+  dilation_radius_mm: 15
+  kernel: spherical
+
+intensity_normalisation:
+  type: per_patient_zscore
+  hu_window: [-100, 200]
+  clip: [-3, 3]
+  output_range: [0, 1]
+
+sdt:
+  tanh_scale_mm: 20
+
+splits:
+  cv_dir: "data/processed/ver1_new/cv_splits_ver1"
+  n_folds: 5
+  tier1_only: true
+  val_patients: 60
+  train_patients: 236

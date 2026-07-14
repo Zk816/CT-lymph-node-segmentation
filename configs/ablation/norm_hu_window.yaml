@@ -1,0 +1,6 @@
+experiment_name: abl_norm_hu_window
+extends: configs/training/cst.yaml
+preprocessing:
+  per_case_norm: false
+  hu_min: -160
+  hu_max: 240
